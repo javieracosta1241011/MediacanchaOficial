@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mediacancha Beer Bar | Inicio</title>
+
+<meta name="description" content="Mediacancha Beer Bar. Disfruta de asados, alitas y un excelente ambiente deportivo.">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: #080808;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #2db500;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2db500;
+}
+
+.logo span {
+    color: white;
+}
+
+/* MENU */
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #2db500;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1544025162-d76694265947?w=1600") center/cover;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    color: #2db500;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 4vw, 30px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #ddd;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+
+.btn {
+    display: inline-block;
+    background: #2db500;
+    color: black;
+    padding: 15px 30px;
+    border-radius: 5px;
+    margin-top: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #d4af37;
+    transform: scale(1.05);
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 8%;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 35px;
+    color: #2db500;
+    margin-bottom: 40px;
+}
+
+/* NOSOTROS */
+
+.presentacion {
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* MENU DE PRODUCTOS */
+
+.menu {
+    background: #181818;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.producto {
+    background: #252525;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: .3s;
+    border-bottom: 3px solid #2db500;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+}
+
+.producto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.producto h3 {
+    color: #d4af37;
+    padding: 18px 10px 8px;
+    font-size: 23px;
+}
+
+.producto p {
+    color: #ccc;
+    padding: 0 15px 20px;
+    line-height: 1.5;
+}
+
+.producto .btn {
+    margin: 0 0 25px;
+}
+
+/* AMBIENTE */
+
+.ambiente {
+    text-align: center;
+    background: #111;
+}
+
+.ambiente p {
+    color: #ccc;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* CONTACTO */
+
+.contacto {
+    text-align: center;
+    background: #202020;
+}
+
+.contacto p {
+    margin: 15px;
+    color: #ddd;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 1001;
+    box-shadow: 0 3px 15px #000;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: #050505;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    border-top: 2px solid #2db500;
+}
+
+/* CELULARES */
+
+@media(max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="logo">
+        MEDIACANCHA <span>BEER BAR</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="asados.html">Asados</a>
+        <a href="pollo.html">Pollo y Alitas</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero">
+
+    <h1>MEDIACANCHA</h1>
+
+    <h2>BEER BAR</h2>
+
+    <p>
+        ¡El mejor ambiente para disfrutar de buenos asados,
+        deliciosas alitas y pasión deportiva!
+    </p>
+
+    <a href="#menu" class="btn">
+        VER NUESTRO MENÚ
+    </a>
+
+</section>
+
+<!-- NOSOTROS -->
+
+<section>
+
+    <h2 class="titulo">BIENVENIDOS</h2>
+
+    <div class="presentacion">
+
+        <p>
+            En <strong style="color:#2db500">
+            Mediacancha Beer Bar</strong> vivimos la pasión
+            por la buena comida y el deporte.
+        </p>
+
+        <p>
+            Disfruta de nuestros deliciosos asados,
+            alitas y un ambiente ideal para compartir
+            con amigos y familiares.
+        </p>
+
+        <p style="color:#d4af37; margin-top:20px;">
+            ¡Aquí se vive el sabor y la pasión del fútbol!
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu" id="menu">
+
+    <h2 class="titulo">NUESTRO MENÚ</h2>
+
+    <div class="productos">
+
+        <!-- ASADOS -->
+
+        <div class="producto">
+
+            <img src="Asado.jpeg" alt="Asados">
+
+            <h3>ASADOS</h3>
+
+            <p>
+                Carnes asadas con todo el sabor
+                que te encanta.
+            </p>
+
+            <a href="asados.html" class="btn">
+                VER ASADOS
+            </a>
+
+        </div>
+
+        <!-- POLLO Y ALITAS -->
+
+        <div class="producto">
+
+            <img src="Alitas.jpeg" alt="Alitas de pollo">
+
+            <h3>POLLO Y ALITAS</h3>
+
+            <p>
+                Deliciosas alitas, boneless y
+                acompañamientos para disfrutar.
+            </p>
+
+            <a href="pollo.html" class="btn">
+                VER POLLO Y ALITAS
+            </a>
+
+        </div>
+
+        <!-- PARRILLADAS -->
+
+        <div class="producto">
+
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800"
+            alt="Parrilladas">
+
+            <h3>PARRILLADAS</h3>
+
+            <p>
+                El sabor de la parrilla
+                para compartir.
+            </p>
+
+            <a href="asados.html" class="btn">
+                VER MENÚ
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AMBIENTE -->
+
+<section class="ambiente">
+
+    <h2 class="titulo">VIVE LA EXPERIENCIA</h2>
+
+    <p>
+        Reúnete con tus amigos, disfruta de buena comida
+        y vive la emoción del deporte en
+        Mediacancha Beer Bar.
+    </p>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contacto" id="contacto">
+
+    <h2 class="titulo">VISÍTANOS</h2>
+
+    <p><strong>Ubicación:</strong> Col. La Satélite</p>
+
+    <p><strong>Nombre:</strong> Mediacancha Beer Bar</p>
+
+    <p>¡Te esperamos para compartir buenos momentos!</p>
+
+    <a href="https://wa.me/50489451897"
+    class="btn" target="_blank" rel="noopener">
+        CONTACTAR POR WHATSAPP
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Mediacancha Beer Bar.
+        Todos los derechos reservados.
+    </p>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/50489451897"
+class="whatsapp" target="_blank" rel="noopener">
+    WhatsApp
+</a>
+
+</body>
+</html>

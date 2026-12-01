@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Asados | Mediacancha Beer Bar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 3px solid #2db500;
+}
+
+header h1 {
+    color: #d4af37;
+}
+
+header span {
+    color: #2db500;
+}
+
+nav {
+    background: #202020;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #2db500;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #171717, #303030);
+}
+
+.hero h2 {
+    color: #2db500;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 18px;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.producto {
+    background: #222;
+    padding: 25px;
+    border-radius: 12px;
+    border-bottom: 3px solid #2db500;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    transition: .3s;
+}
+
+.producto:hover {
+    transform: translateY(-7px);
+}
+
+.producto h3 {
+    color: #d4af37;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.producto p {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.precio {
+    color: #2db500;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+img.portada {
+    display: block;
+    width: 90%;
+    max-width: 850px;
+    max-height: 400px;
+    object-fit: cover;
+    margin: 30px auto;
+    border-radius: 15px;
+}
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    border-top: 2px solid #2db500;
+    color: #aaa;
+}
+
+/* CONVERSOR DE MONEDA (API) */
+
+.conversor {
+    text-align: center;
+    padding: 10px 20px 0;
+}
+
+.btn-moneda {
+    background: #2db500;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-moneda:hover {
+    background: #d4af37;
+    transform: scale(1.05);
+}
+
+.btn-moneda:disabled {
+    background: #555;
+    color: #ccc;
+    cursor: wait;
+    transform: none;
+}
+
+.tasa {
+    color: #ccc;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.atribucion {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.atribucion a {
+    color: #888;
+}
+
+@media(max-width:600px) {
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MEDIACANCHA <span>BEER BAR</span></h1>
+    <p>El sabor y la pasión del deporte</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="asados.html">Asados</a>
+    <a href="pollo.html">Pollo y Alitas</a>
+</nav>
+
+<section class="hero">
+    <h2>NUESTROS ASADOS</h2>
+    <p>Disfruta del auténtico sabor de nuestras parrilladas.</p>
+</section>
+
+<img src="Asado.jpeg" alt="Asados de Mediacancha Beer Bar" class="portada">
+
+<!-- CONVERSOR DE MONEDA (API) -->
+
+<div class="conversor">
+    <button type="button" id="btn-moneda" class="btn-moneda">VER PRECIOS EN DÓLARES</button>
+    <p id="tasa" class="tasa" aria-live="polite"></p>
+    <p class="atribucion"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+</div>
+
+<div class="contenedor">
+
+    <div class="producto">
+        <h3>Pollo Asado</h3>
+        <p>Pollo asado con chorizo, tajadas, frijoles, queso, encurtido y aderezo.</p>
+        <div class="precio">L. 200</div>
+    </div>
+
+    <div class="producto">
+        <h3>Carne Asada</h3>
+        <p>Carne asada con chorizo, tajadas, frijoles, queso, encurtido y aderezo.</p>
+        <div class="precio">L. 250</div>
+    </div>
+
+    <div class="producto">
+        <h3>Chuleta Asada</h3>
+        <p>Chuleta asada con chorizo, tajadas, frijoles, queso, encurtido y aderezo.</p>
+        <div class="precio">L. 260</div>
+    </div>
+
+    <div class="producto">
+        <h3>Chorizo</h3>
+        <p>Chorizo con tajadas o papas.</p>
+        <div class="precio">L. 120</div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Mediacancha Beer Bar. Todos los derechos reservados.</p>
+</footer>
+
+<script src="conversor.js"></script>
+
+</body>
+</html>

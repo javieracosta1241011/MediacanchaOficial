@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pollo y Alitas | Mediacancha Beer Bar</title>
+
+<meta name="description" content="Disfruta de nuestras alitas, boneless, mozzarella sticks y papas en Mediacancha Beer Bar.">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: #080808;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 3px solid #2db500;
+}
+
+header h1 {
+    color: #d4af37;
+}
+
+header span {
+    color: #2db500;
+}
+
+header p {
+    color: #ccc;
+    margin-top: 8px;
+}
+
+/* NAVEGACION */
+
+nav {
+    background: #202020;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #2db500;
+}
+
+/* PORTADA */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #171717, #303030);
+}
+
+.hero h2 {
+    color: #2db500;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+    font-size: 18px;
+}
+
+/* IMAGENES */
+
+.imagen-portada {
+    display: block;
+    width: 90%;
+    max-width: 850px;
+    max-height: 400px;
+    object-fit: cover;
+    margin: 30px auto;
+    border-radius: 15px;
+}
+
+.imagen-final {
+    display: block;
+    width: 90%;
+    max-width: 1000px;
+    height: auto;
+    margin: 30px auto;
+    border-radius: 15px;
+}
+
+/* PRODUCTOS */
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.producto {
+    background: #222;
+    padding: 25px;
+    border-radius: 12px;
+    border-bottom: 3px solid #2db500;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    transition: .3s;
+}
+
+.producto:hover {
+    transform: translateY(-7px);
+}
+
+.producto h3 {
+    color: #d4af37;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.producto p {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.precio {
+    color: #2db500;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    border-top: 2px solid #2db500;
+    color: #aaa;
+}
+
+/* CONVERSOR DE MONEDA (API) */
+
+.conversor {
+    text-align: center;
+    padding: 10px 20px 0;
+}
+
+.btn-moneda {
+    background: #2db500;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-moneda:hover {
+    background: #d4af37;
+    transform: scale(1.05);
+}
+
+.btn-moneda:disabled {
+    background: #555;
+    color: #ccc;
+    cursor: wait;
+    transform: none;
+}
+
+.tasa {
+    color: #ccc;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.atribucion {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.atribucion a {
+    color: #888;
+}
+
+/* CELULARES */
+
+@media(max-width:600px) {
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <h1>MEDIACANCHA <span>BEER BAR</span></h1>
+
+    <p>El sabor y la pasión del deporte</p>
+
+</header>
+
+<!-- MENU DE NAVEGACION -->
+
+<nav>
+
+    <a href="index.html">Inicio</a>
+
+    <a href="asados.html">Asados</a>
+
+    <a href="pollo.html">Pollo y Alitas</a>
+
+</nav>
+
+<!-- PRESENTACION -->
+
+<section class="hero">
+
+    <h2>POLLO Y ALITAS</h2>
+
+    <p>
+        ¡Disfruta nuestras deliciosas alitas,
+        boneless y acompañamientos!
+    </p>
+
+</section>
+
+<img src="Alitas.jpeg"
+alt="Alitas de Mediacancha Beer Bar"
+class="imagen-portada">
+
+<!-- CONVERSOR DE MONEDA (API) -->
+
+<div class="conversor">
+    <button type="button" id="btn-moneda" class="btn-moneda">VER PRECIOS EN DÓLARES</button>
+    <p id="tasa" class="tasa" aria-live="polite"></p>
+    <p class="atribucion"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+</div>
+
+<!-- PRODUCTOS -->
+
+<div class="contenedor">
+
+    <div class="producto">
+        <h3>Orden de 6 Alitas</h3>
+        <p>6 alitas barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 160</div>
+    </div>
+
+    <div class="producto">
+        <h3>Orden de 8 Alitas</h3>
+        <p>8 alitas barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 180</div>
+    </div>
+
+    <div class="producto">
+        <h3>Orden de 12 Alitas</h3>
+        <p>12 alitas barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 220</div>
+    </div>
+
+    <div class="producto">
+        <h3>Orden de 6 Boneless</h3>
+        <p>6 boneless, barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 160</div>
+    </div>
+
+    <div class="producto">
+        <h3>Orden de 8 Boneless</h3>
+        <p>8 boneless, barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 180</div>
+    </div>
+
+    <div class="producto">
+        <h3>Orden de 12 Boneless</h3>
+        <p>12 boneless, barbacoa, picantes o mixtas, con papas y salsa ranch.</p>
+        <div class="precio">L. 220</div>
+    </div>
+
+    <div class="producto">
+        <h3>6 Mozzarella Sticks</h3>
+        <p>6 mozzarella sticks, con papas y salsa ranch.</p>
+        <div class="precio">L. 160</div>
+    </div>
+
+    <div class="producto">
+        <h3>8 Mozzarella Sticks</h3>
+        <p>8 mozzarella sticks, con papas y salsa ranch.</p>
+        <div class="precio">L. 180</div>
+    </div>
+
+    <div class="producto">
+        <h3>Papas Fritas</h3>
+        <p>Papas fritas acompañadas de salsa ranch.</p>
+        <div class="precio">L. 100</div>
+    </div>
+
+</div>
+
+<!-- IMAGEN FINAL -->
+
+<img src="Alitas2.png"
+alt="Especialidades de Mediacancha Beer Bar"
+class="imagen-final">
+
+<!-- PIE DE PAGINA -->
+
+<footer>
+
+    <p>
+        © 2026 Mediacancha Beer Bar.
+        Todos los derechos reservados.
+    </p>
+
+</footer>
+
+<script src="conversor.js"></script>
+
+</body>
+</html>
